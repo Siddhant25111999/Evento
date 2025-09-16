@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>Add Event</title>
+
+  <!-- Custom fonts for this template -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+
+  <!-- Custom styles for this template -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+
+  <!-- Custom styles for this page -->
+  <link href="/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layouts/sidebar') %>
+    <!-- End of Sidebar -->
+
+    <div id="content-wrapper" class="d-flex flex-column">
+      <div id="content">
+
+        <!-- Topbar -->
+        <%- include('../layouts/navbar') %>
+        <!-- End of Topbar -->
+
+        <div class="container-fluid">
+
+          <h1 class="h3 mb-2 text-gray-800">Events / Create</h1>
+
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h4 class="m-0 font-weight-bold text-primary">Add New Event</h4>
+            </div>
+
+            <div class="card-body">
+             <form method="POST" action="/admin/events" enctype="multipart/form-data">
+
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" class="form-control" id="title" name="title" required>
+  </div>
+
+  <div class="form-group">
+    <label for="start_time">Start Time</label>
+    <input type="datetime-local" class="form-control" id="start_time" name="start_time" required>
+  </div>
+
+  <div class="form-group">
+    <label for="end_time">End Time</label>
+    <input type="datetime-local" class="form-control" id="end_time" name="end_time" required>
+  </div>
+
+  <div class="form-group">
+    <label for="category">Category</label>
+    <input type="text" class="form-control" id="category" name="category">
+  </div>
+
+  <div class="form-group">
+    <label for="location">Location</label>
+    <input type="text" class="form-control" id="location" name="location">
+  </div>
+
+  <div class="form-group">
+    <label for="price">Price (INR)</label>
+    <input type="number" class="form-control" id="price" name="price" min="0" required>
+  </div>
+
+  <!-- ✅ NEW: Total Tickets -->
+  <div class="form-group">
+    <label for="total_tickets">Total Tickets</label>
+    <input type="number" class="form-control" id="total_tickets" name="total_tickets" min="0" required>
+  </div>
+
+  <!-- ❌ DO NOT expose tickets_sold here when creating.
+       It should always start from 0 in the backend. -->
+
+  <div class="form-group">
+    <label for="description">Description (max 500 words)</label>
+    <textarea class="form-control" id="description" name="description" rows="6" 
+      oninput="limitWords(this, 500)"></textarea>
+    <small id="wordCount" class="form-text text-muted">0 / 500 words</small>
+  </div>
+
+  <div class="form-group">
+    <label for="banner">Banner Image</label>
+    <input type="file" class="form-control-file" id="banner" name="banner" accept="image/*">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Add Event</button>
+  <a href="/admin/events" class="btn btn-secondary">Cancel</a>
+</form>
+
+<% if (typeof error !== "undefined") { %>
+  <p class="text-danger mt-3"><%= error %></p>
+<% } %>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <%- include('../layouts/footer') %>
+
+    </div>
+
+  </div>
+
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+          <a class="btn btn-primary" href="/logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="/js/sb-admin-2.min.js"></script>
+  <script src="/vendor/datatables/jquery.dataTables.min.js"></script>
+  <script src="/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+  <script src="/js/demo/datatables-demo.js"></script>
+
+  <script>
+    function limitWords(textarea, maxWords) {
+      let words = textarea.value.match(/\S+/g) || [];
+      if (words.length > maxWords) {
+        textarea.value = words.slice(0, maxWords).join(" ");
+      }
+      document.getElementById('wordCount').innerText = `${textarea.value.match(/\S+/g)?.length || 0} / ${maxWords} words`;
+    }
+  </script>
+
+</body>
+</html>

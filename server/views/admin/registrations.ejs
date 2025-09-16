@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Admin - Registrations</title>
+
+  <!-- Custom fonts for this template -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,400,600,700,900" rel="stylesheet">
+
+  <!-- Custom styles for this template -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+  <div id="wrapper">
+    <%- include('../layouts/sidebar') %>
+
+    <div id="content-wrapper" class="d-flex flex-column">
+      <div id="content">
+        <%- include('../layouts/navbar') %>
+
+        <div class="container-fluid">
+          <h1 class="h3 mb-2 text-gray-800">All Registrations</h1>
+          <p class="mb-4">Here you can view all event registrations and their payment status.</p>
+
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">Registrations List</h6>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Email</th>
+                      <th>Event</th>
+                      <th>Location</th>
+                      <th>Date</th>
+                      <th>Ticket Type</th>
+                      <th>Ticket Number</th>
+                      <th>Price</th>
+                      <th>Payment Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (registrations.length === 0) { %>
+                      <tr><td colspan="9" class="text-center">No registrations found</td></tr>
+                    <% } else { %>
+                      <% registrations.forEach(reg => { %>
+                        <% if (reg.tickets && reg.tickets.length > 0) { %>
+                          <% reg.tickets.forEach(ticket => { %>
+                            <tr>
+                              <td><%= reg.user ? (reg.user.username || reg.user.name) : 'N/A' %></td>
+                              <td><%= reg.user ? reg.user.email : 'N/A' %></td>
+                              <td><%= reg.event ? reg.event.title : 'N/A' %></td>
+                              <td><%= reg.event ? reg.event.location : 'N/A' %></td>
+                              <td>
+                                <%= reg.event?.start_time ? new Date(reg.event.start_time).toLocaleString() : 'N/A' %> -
+                                <%= reg.event?.end_time ? new Date(reg.event.end_time).toLocaleString() : 'N/A' %>
+                              </td>
+                              <td><%= ticket.ticket_type || "General" %></td>
+                              <td><%= ticket.ticket_number %></td>
+                              <td>₹<%= ticket.price %></td>
+                              <td>
+                                <% if (reg.payment_status === "paid" || reg.payment_status === "Paid") { %>
+                                  <span class="badge badge-success">Paid</span>
+                                <% } else if (reg.payment_status === "pending" || reg.payment_status === "Pending") { %>
+                                  <span class="badge badge-warning">Pending</span>
+                                <% } else { %>
+                                  <span class="badge badge-secondary"><%= reg.payment_status || 'N/A' %></span>
+                                <% } %>
+                              </td>
+                            </tr>
+                          <% }) %>
+                        <% } else { %>
+                          <tr>
+                            <td colspan="9" class="text-center">No tickets found</td>
+                          </tr>
+                        <% } %>
+                      <% }) %>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <%- include('../layouts/footer') %>
+    </div>
+  </div>
+
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="/js/sb-admin-2.min.js"></script>
+</body>
+</html>
